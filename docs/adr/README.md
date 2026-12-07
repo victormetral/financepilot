@@ -17,3 +17,4 @@ Un numéro réservé est écrit dans la PR du code qu'il décide.
 | [010](0010-traduction-du-front.md) | Traduction : ngx-translate | Front | acceptée |
 | [011](0011-livraison-continue.md) | Livraison continue et sécurité de la chaîne | CI/CD | acceptée |
 | 012 | Images de production | Infra | à écrire (avant le 1er déploiement) |
+| [013](0013-conventions-de-l-api.md) | Conventions de l'API | Back | acceptée |
