@@ -35,7 +35,7 @@ sequenceDiagram
   N->>A: 5. requête suivante, avec le cookie
   A->>B: 6. session trouvée et encore active ?
   N->>A: 7. POST /api/auth/logout
-  A->>B: 8. supprime la session
+  A->>B: 8. révoque la session (revoked_at)
 ```
 
 - Durées → 30 min sans activité, 8 h au plus (OWASP).
