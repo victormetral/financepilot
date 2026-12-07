@@ -18,3 +18,5 @@ Un numéro réservé est écrit dans la PR du code qu'il décide.
 | [011](0011-livraison-continue.md) | Livraison continue et sécurité de la chaîne | CI/CD | acceptée |
 | 012 | Images de production | Infra | à écrire (avant le 1er déploiement) |
 | [013](0013-conventions-de-l-api.md) | Conventions de l'API | Back | acceptée |
+| 014 | Montants dans le code | Back | à écrire (avant l'US 8) |
+| [015](0015-validation-des-donnees.md) | Validation des données : Zod | Back | acceptée |

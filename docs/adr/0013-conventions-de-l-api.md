@@ -50,7 +50,7 @@ flowchart LR
   - `GET /api/auth/me` → savoir qui est connecté (le front ne lit pas le cookie `HttpOnly`)
   - `POST /api/auth/logout` → se déconnecter (US 4)
 - JSON → champs en camelCase ; dates en ISO 8601, en UTC ; montants → ADR-014.
-- Contrat → le plugin CLI de `@nestjs/swagger` lit les DTO et leurs commentaires (`introspectComments`).
+- Contrat → les schémas Zod décrivent les corps des requêtes (ADR-015) ; le plugin CLI de `@nestjs/swagger` lit les commentaires des contrôleurs (`introspectComments`).
 
 ## Conséquences
 
