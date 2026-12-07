@@ -14,4 +14,80 @@ datasource db {
   provider = "postgresql"
 }
 
-// Les tables arriveront ici au Sprint 1 (model User, model Account…)
+// ----------------------------------------------------------
+//  Les listes fermées (enum)
+// ----------------------------------------------------------
+
+// Langue du compte (US 0)
+enum Language {
+  fr
+  en
+
+  @@map("language")
+}
+
+// État de l'abonnement : essai de 30 jours à l'inscription
+enum SubscriptionStatus {
+  TRIAL
+  ACTIVE
+  TRIAL_ENDED
+  CANCELED
+
+  @@map("subscription_status")
+}
+
+// Usage d'un jeton d'e-mail (ADR-004) ; le mot de passe oublié viendra plus tard
+enum TokenPurpose {
+  EMAIL_VERIFICATION
+
+  @@map("token_purpose")
+}
+
+// ----------------------------------------------------------
+//  Les tables de l'US 1
+// ----------------------------------------------------------
+
+// Un utilisateur : e-mail en minuscules, mot de passe haché en Argon2id (ADR-002)
+model User {
+  id              String    @id @default(uuid(7)) @db.Uuid
+  email           String    @unique @db.VarChar(254)
+  passwordHash    String    @map("password_hash") @db.VarChar(255)
+  emailVerifiedAt DateTime? @map("email_verified_at") @db.Timestamptz
+  language        Language  
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  subscription Subscription?
+  emailTokens  EmailToken[]
+
+  @@map("users")
+}
+
+// Un abonnement par utilisateur : sa clé primaire est aussi sa clé étrangère
+model Subscription {
+  userId               String             @id @map("user_id") @db.Uuid
+  status               SubscriptionStatus @default(TRIAL)
+  trialEndsAt          DateTime           @map("trial_ends_at") @db.Date
+  stripeCustomerId     String?            @unique @map("stripe_customer_id") @db.VarChar(255)
+  stripeSubscriptionId String?            @unique @map("stripe_subscription_id") @db.VarChar(255)
+  updatedAt            DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+// Un jeton d'e-mail : seulement son empreinte SHA-256, valable 24 h, utilisable une fois (ADR-004)
+model EmailToken {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  userId    String       @map("user_id") @db.Uuid
+  purpose   TokenPurpose
+  tokenHash String       @unique @map("token_hash") @db.Char(64)
+  expiresAt DateTime     @map("expires_at") @db.Timestamptz
+  usedAt    DateTime?    @map("used_at") @db.Timestamptz
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("email_tokens")
+}
