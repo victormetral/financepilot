@@ -1,9 +1,8 @@
 # ADR-005 — Gestion de l'état du front
 
 - **Date** : 28/10/2026
-- **Statut** : proposée
+- **Statut** : remplacée par l'ADR-016 (NgRx SignalStore, 07/12/2026)
 - **Lié à** : ADR-001 (front en trois couches : vue → store → service)
-- **À revoir** : avec Angular (ADR-009) → `httpResource` ou TanStack Query, à trancher avec Dimitri
 
 ## Contexte
 
