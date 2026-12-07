@@ -6,7 +6,7 @@ Un numéro réservé est écrit dans la PR du code qu'il décide.
 | N° | Décision | Domaine | Statut |
 |---|---|---|---|
 | [001](0001-architecture-de-base.md) | Architecture de base | Architecture | proposée ; front remplacé par 009 |
-| 002 | Jeton de connexion (JWT) | Sécurité | à écrire (Sprint 1) |
+| [002](0002-session-de-connexion.md) | Session de connexion et mots de passe | Sécurité | acceptée |
 | 003 | Chiffrement des données | Sécurité | à écrire (Sprint 1) |
 | 004 | Envoi des e-mails | Back | à écrire (Sprint 1) |
 | [005](0005-etat-du-front.md) | État du front | Front | proposée ; à revoir avec Angular |
