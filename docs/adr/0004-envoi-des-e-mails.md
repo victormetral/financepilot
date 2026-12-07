@@ -29,10 +29,14 @@ flowchart LR
   C -->|"en local"| D["Mailpit<br/>127.0.0.1:8025"]
   C -->|"en production"| E["Brevo"]
   E --> F["4. boîte de l'utilisateur"]
-  F -->|"5. clic sur le lien"| G["GET /api/auth/verify-email"]
+  F -->|"5. clic sur le lien"| G["page du front<br/>/verify-email#token=…"]
+  G -->|"6. clic sur Confirmer"| H["POST /api/auth/verify-email"]
 ```
 
 - Lien de confirmation → un jeton au hasard de 256 bits ; la table `EmailToken` garde son empreinte SHA-256 ; valable 24 h ; utilisable une seule fois.
+- Clic sur le lien → une page du front ; son bouton "Confirmer" envoie `POST /api/auth/verify-email`.
+- Pourquoi pas un `GET` → les antivirus des messageries ouvrent les liens avant l'utilisateur ; ils consommeraient le jeton.
+- Jeton après le `#` → jamais envoyé à un serveur, donc jamais dans les journaux de Nginx.
 - Contenu → du texte + un HTML simple, dans la langue du compte ; jamais de montant (R3), jamais d'information sensible.
 - Domaine → SPF, DKIM et DMARC dans la zone de `victormetral.dev`, ajoutés par orchestra.
 - Configuration → l'hôte, le port, l'utilisateur et le mot de passe SMTP dans des variables d'environnement, jamais dans le code.
@@ -49,3 +53,4 @@ flowchart LR
 - [Brevo — API e-mail](https://www.brevo.com/features/email-api/)
 - [Scaleway — tarifs de Transactional Email](https://www.scaleway.com/en/pricing/managed-services)
 - [Mailpit](https://www.github.com/axllent/mailpit/releases)
+- [Supabase — jetons consommés par les antivirus des messageries](https://github.com/orgs/supabase/discussions/41618)
