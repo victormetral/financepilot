@@ -1,6 +1,6 @@
 # ==========================================================
 #  docker-compose.yml : les services du projet
-#  Lance la base PostgreSQL, l'API et le front de FinancePilot dans Docker
+#  Lance la base PostgreSQL, l'API, Mailpit et le front de FinancePilot dans Docker
 # ==========================================================
 
 services:
@@ -45,6 +45,24 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  # Mailpit : attrape les e-mails envoyés en local, sans jamais les envoyer vraiment (ADR-004)
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    container_name: financepilot_mailpit
+    # Choix pro : sans root (l'image tourne en root par défaut)
+    user: "1000:1000"
+    environment:
+      # Accepte n'importe quel identifiant SMTP, sans chiffrement : le même code qu'avec Brevo, en local seulement
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+      # Choix pro : la boîte de réception répond seulement à ces adresses (contre le DNS rebinding)
+      MP_ALLOWED_HOSTS: "localhost:8025,127.0.0.1:8025"
+    # Choix pro : 127.0.0.1 → joignable seulement depuis ce Mac
+    # 1025 = SMTP (Nodemailer y dépose les e-mails) · 8025 = la boîte de réception dans le navigateur
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 
   # Front Angular servi par nginx, construit à partir de frontend/Dockerfile
   web:
