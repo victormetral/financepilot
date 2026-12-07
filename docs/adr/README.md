@@ -7,7 +7,7 @@ Un numéro réservé est écrit dans la PR du code qu'il décide.
 |---|---|---|---|
 | [001](0001-architecture-de-base.md) | Architecture de base | Architecture | proposée ; front remplacé par 009 |
 | [002](0002-session-de-connexion.md) | Session de connexion et mots de passe | Sécurité | acceptée |
-| 003 | Chiffrement des données | Sécurité | à écrire (Sprint 1) |
+| [003](0003-chiffrement-des-donnees.md) | Chiffrement des données | Sécurité | acceptée |
 | [004](0004-envoi-des-e-mails.md) | Envoi des e-mails | Back | acceptée |
 | [005](0005-etat-du-front.md) | État du front | Front | proposée ; à revoir avec Angular |
 | [006](0006-methode-de-style.md) | Méthode de style : Tailwind CSS | Front | proposée ; adaptée à Angular |
