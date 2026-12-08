@@ -1,23 +1,25 @@
 /* ==========================================================
  *  main.ts : point de départ du back
- *  Crée l'appli, ajoute le préfixe /api, branche Swagger
- *  (en local seulement), démarre le serveur
+ *  Crée l'appli, applique les réglages communs, branche
+ *  Swagger (en local seulement), démarre le serveur
  * ========================================================== */
 
 // Lit backend/.env et remplit process.env (en premier, avant tout le reste)
 import 'dotenv/config';
 import type { INestApplication } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module.js';
+import { configureApp } from './app.setup.js';
 
 // Fonction de démarrage
 async function bootstrap(): Promise<void> {
-  // Fabrique l'appli à partir du module racine
-  const app = await NestFactory.create(AppModule);
+  // Fabrique l'appli (sur Express) à partir du module racine
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  // Toutes les routes commencent par /api (orchestra envoie /api/... à l'API)
-  app.setGlobalPrefix('api');
+  // Proxy, préfixe /api, validation, erreurs : les mêmes réglages que les tests
+  configureApp(app);
 
   // Swagger seulement si SWAGGER_ENABLED vaut "true" : en local, jamais en production
   if (process.env.SWAGGER_ENABLED === 'true') {
