@@ -10,12 +10,12 @@ Refonte menée dans le cadre du titre RNCP 6 "Concepteur Développeur d'Applicat
 
 > [!IMPORTANT]
 > **La version qui fonctionne est dans [financepilot-v0](https://github.com/victormetral/financepilot-v0).**
-> Ce dépôt-ci contient la refonte : conçue, socle technique en place, aucune fonctionnalité encore codée.
+> Ce dépôt-ci contient la refonte : conçue, socle technique en place, Sprint 1 en cours → la première fonctionnalité (l'inscription) est en train d'être codée.
 
-| Dépôt | Contenu | État au 24/11/2026 |
+| Dépôt | Contenu | État au 09/12/2026 |
 |---|---|---|
 | [**financepilot-v0**](https://github.com/victormetral/financepilot-v0) | Première version, réalisée en autonomie | Fonctionne. 59 tests unitaires et 5 scripts d'intégration, relancés à chaque envoi de code (intégration continue) |
-| **financepilot** (ici) | Refonte CDA, en TypeScript | Conception de la V1 faite, socle technique et chaîne de livraison en place, aucune fonctionnalité codée |
+| **financepilot** (ici) | Refonte CDA, en TypeScript | Conception de la V1 faite, socle technique et chaîne de livraison en place, Sprint 1 lancé : 6 décisions écrites, inscription en cours |
 
 ---
 
@@ -111,12 +111,13 @@ flowchart LR
 | Partie | Outils |
 |---|---|
 | Langage | TypeScript, partout |
-| Back | NestJS, Swagger |
+| Back | NestJS, Swagger, Zod (validation des entrées) |
 | Base | PostgreSQL 18 dans Docker, Prisma 7 |
 | Tests | Vitest |
-| Front | Angular 22, Tailwind CSS, ngx-translate |
+| Front | Angular 22, Tailwind CSS, ngx-translate, NgRx SignalStore (état) |
 | Intégration et livraison continues | GitHub Actions, images publiées sur GitHub Container Registry (GHCR) |
 | Sécurité de la chaîne | Dependabot, CodeQL, Trivy, attestations signées de GitHub |
+| E-mails | Nodemailer : Mailpit en local, Brevo en production — à venir |
 | Paiement | Stripe — à venir |
 
 ---
@@ -157,7 +158,6 @@ flowchart LR
 - ✅ tout le projet dans Docker : la base, l'API et le front se lancent avec une seule commande, sans droits administrateur (root)
 - ✅ intégration et livraison continues : lint, audit des dépendances, tests et build, puis images scannées et publiées sur GHCR depuis `main`
 - ✅ sécurité du dépôt : Dependabot, CodeQL, analyse des secrets, signalement privé des failles
-- ⏳ mise en ligne, sur un serveur VPS
 
 **Conception** (outil de pilotage privé) :
 
@@ -168,8 +168,18 @@ flowchart LR
 
 *Points d'effort* : une estimation relative de la difficulté, pas des heures.
 
-**Prochaine étape — Sprint 1** : "Je crée mon compte, je déclare mes comptes, je vois mon total."
+**Sprint 1 — en cours** (lancé le 07/12/2026) : "Je crée mon compte, je déclare mes comptes, je vois mon total."
 5 user stories, 28 points → créer un compte, se connecter, se déconnecter, déclarer un compte, voir tous ses comptes.
+
+- ✅ 6 décisions écrites avant le code, fusionnées dans `dev` :
+  - [ADR-002](docs/adr/0002-session-de-connexion.md) → session de connexion dans un cookie HttpOnly, mots de passe hachés avec Argon2id
+  - [ADR-003](docs/adr/0003-chiffrement-des-donnees.md) → pas de chiffrement par colonne au Sprint 1
+  - [ADR-004](docs/adr/0004-envoi-des-e-mails.md) → e-mails avec Nodemailer
+  - [ADR-013](docs/adr/0013-conventions-de-l-api.md) → conventions de l'API : erreurs Problem Details (RFC 9457), pas de version dans l'adresse
+  - [ADR-015](docs/adr/0015-validation-des-donnees.md) → validation des entrées avec Zod
+  - [ADR-016](docs/adr/0016-etat-du-front-signalstore.md) → état du front avec NgRx SignalStore (remplace l'ADR-005)
+- ⏳ inscription (user story 1), sur la branche `feature/01-sign-up` : tables, serveur d'e-mails local, format des erreurs, validation des entrées
+- ⏳ puis se connecter, se déconnecter, déclarer un compte, voir tous ses comptes → mise en ligne sur un serveur VPS fin décembre 2026
 
 ---
 

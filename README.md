@@ -10,12 +10,12 @@ A rebuild carried out for the French RNCP level 6 qualification "Application Des
 
 > [!IMPORTANT]
 > **The working version lives in [financepilot-v0](https://github.com/victormetral/financepilot-v0).**
-> This repository holds the rebuild: designed, technical foundation in place, no feature coded yet.
+> This repository holds the rebuild: designed, technical foundation in place, Sprint 1 under way → the first feature (sign-up) is being coded.
 
-| Repository | Content | Status on 24/11/2026 |
+| Repository | Content | Status on 09/12/2026 |
 |---|---|---|
 | [**financepilot-v0**](https://github.com/victormetral/financepilot-v0) | First version, built on my own | Works. 59 unit tests and 5 integration scripts, run on every push (continuous integration) |
-| **financepilot** (here) | CDA rebuild, in TypeScript | V1 design done, technical foundation and delivery pipeline in place, no feature coded |
+| **financepilot** (here) | CDA rebuild, in TypeScript | V1 design done, technical foundation and delivery pipeline in place, Sprint 1 started: 6 decisions written, sign-up in progress |
 
 ---
 
@@ -111,12 +111,13 @@ flowchart LR
 | Part | Tools |
 |---|---|
 | Language | TypeScript, everywhere |
-| Back end | NestJS, Swagger |
+| Back end | NestJS, Swagger, Zod (input validation) |
 | Database | PostgreSQL 18 in Docker, Prisma 7 |
 | Tests | Vitest |
-| Front end | Angular 22, Tailwind CSS, ngx-translate |
+| Front end | Angular 22, Tailwind CSS, ngx-translate, NgRx SignalStore (state) |
 | Continuous integration and delivery | GitHub Actions, images published to GitHub Container Registry (GHCR) |
 | Supply chain security | Dependabot, CodeQL, Trivy, signed GitHub attestations |
+| E-mails | Nodemailer: Mailpit locally, Brevo in production — coming |
 | Payment | Stripe — coming |
 
 ---
@@ -157,7 +158,6 @@ flowchart LR
 - ✅ the whole project in Docker: database, API and front end start with a single command, without root
 - ✅ continuous integration and delivery: lint, dependency audit, tests and build, then images scanned and published to GHCR from `main`
 - ✅ repository security: Dependabot, CodeQL, secret scanning, private vulnerability reporting
-- ⏳ going live, on a VPS server
 
 **Design** (private planning tool):
 
@@ -168,8 +168,18 @@ flowchart LR
 
 *Story points*: a relative estimate of difficulty, not hours.
 
-**Next step — Sprint 1**: "I create my account, I declare my accounts, I see my total."
+**Sprint 1 — in progress** (started on 07/12/2026): "I create my account, I declare my accounts, I see my total."
 5 user stories, 28 points → sign up, log in, log out, declare an account, see all accounts.
+
+- ✅ 6 decisions written before the code, merged into `dev`:
+  - [ADR-002](docs/adr/0002-session-de-connexion.md) → login session in an HttpOnly cookie, passwords hashed with Argon2id
+  - [ADR-003](docs/adr/0003-chiffrement-des-donnees.md) → no column encryption in Sprint 1
+  - [ADR-004](docs/adr/0004-envoi-des-e-mails.md) → e-mails with Nodemailer
+  - [ADR-013](docs/adr/0013-conventions-de-l-api.md) → API conventions: Problem Details errors (RFC 9457), no version in the URL
+  - [ADR-015](docs/adr/0015-validation-des-donnees.md) → input validation with Zod
+  - [ADR-016](docs/adr/0016-etat-du-front-signalstore.md) → front-end state with NgRx SignalStore (replaces ADR-005)
+- ⏳ sign-up (user story 1), on the `feature/01-sign-up` branch: tables, local mail server, error format, input validation
+- ⏳ then log in, log out, declare an account, see all accounts → going live on a VPS server at the end of December 2026
 
 ---
 
