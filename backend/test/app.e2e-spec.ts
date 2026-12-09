@@ -45,4 +45,17 @@ describe('API (e2e)', () => {
     expect(response.type).toBe('application/problem+json');
     expect(response.body.code).toBe('NOT_FOUND');
   });
+
+    // Les en-têtes de sécurité de l'API (ASVS 3.4) ; HSTS reste au Nginx d'orchestra
+  it('GET /api/health sends the API security headers', async () => {
+    const response = await request(app.getHttpServer()).get('/api/health');
+
+    expect(response.headers['content-security-policy']).toBe(
+      "default-src 'none';base-uri 'none';object-src 'none';frame-ancestors 'none'",
+    );
+    expect(response.headers['x-frame-options']).toBe('DENY');
+    expect(response.headers['referrer-policy']).toBe('no-referrer');
+    expect(response.headers['x-powered-by']).toBeUndefined();
+    expect(response.headers['strict-transport-security']).toBeUndefined();
+  });
 });

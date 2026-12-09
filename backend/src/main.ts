@@ -10,6 +10,7 @@ import type { INestApplication } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import helmet from 'helmet';
 import { AppModule } from './app.module.js';
 import { configureApp } from './app.setup.js';
 
@@ -18,7 +19,7 @@ async function bootstrap(): Promise<void> {
   // Fabrique l'appli (sur Express) à partir du module racine
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  // Proxy, préfixe /api, validation, erreurs : les mêmes réglages que les tests
+  // Proxy, en-têtes de sécurité, préfixe /api, validation, erreurs : les mêmes réglages que les tests
   configureApp(app);
 
   // Swagger seulement si SWAGGER_ENABLED vaut "true" : en local, jamais en production
@@ -32,6 +33,13 @@ async function bootstrap(): Promise<void> {
 
 // Swagger : décrit l'API (titre, version) et l'affiche sur /api/docs
 function setupSwagger(app: INestApplication): void {
+  // La page Swagger a besoin de ses scripts et de ses styles : elle seule garde la CSP par défaut de Helmet
+  app.use(
+    '/api/docs',
+    helmet.contentSecurityPolicy({
+      directives: { upgradeInsecureRequests: null },
+    }),
+  );
   const config = new DocumentBuilder()
     .setTitle('FinancePilot API')
     .setVersion('0.1')
