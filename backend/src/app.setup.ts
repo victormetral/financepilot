@@ -6,6 +6,7 @@
 
 import { StandardSchemaValidationPipe } from '@nestjs/common';
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import type { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
 import { ProblemDetailsFilter } from './shared/http/problem-details.filter.js';
 import { createValidationException } from './shared/http/validation-exception.factory.js';
@@ -35,6 +36,12 @@ export function configureApp(app: NestExpressApplication): void {
       xContentTypeOptions: false,
     }),
   );
+
+  // Aucune réponse n'est gardée en cache (ASVS 14.3.2) : les soldes ne restent pas sur un ordinateur partagé
+  app.use((_request: Request, response: Response, next: NextFunction) => {
+    response.setHeader('Cache-Control', 'no-store');
+    next();
+  });
 
   // Toutes les routes commencent par /api (orchestra envoie /api/... à l'API)
   app.setGlobalPrefix('api');
