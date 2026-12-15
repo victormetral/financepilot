@@ -1,0 +1,52 @@
+<!-- La page d'inscription : le formulaire en haut, le bouton et la phrase RGPD en bas -->
+<main class="mx-auto flex min-h-dvh max-w-md flex-col justify-between gap-10 p-5">
+  <div class="flex flex-col gap-6">
+    <!-- Le titre et la promesse -->
+    <h1 class="font-serif text-title-section">{{ 'register.title' | translate }}</h1>
+    <p class="text-body-sm text-secondary">{{ 'register.intro' | translate }}</p>
+    <p class="rounded-md border border-accent-brass p-4 text-body-sm">
+      {{ 'register.notice' | translate }}
+    </p>
+
+    <!-- Le formulaire : chaque champ est lié au modèle par [formField] -->
+    <form id="register-form" class="flex flex-col gap-4" novalidate (submit)="onSubmit($event)">
+      <label class="flex flex-col gap-2">
+        <span class="text-label-md">{{ 'register.email' | translate }}</span>
+        <input
+          type="email"
+          autocomplete="email"
+          class="rounded-md border border-default bg-surface px-4 py-3 text-body-md"
+          [formField]="registerForm.email"
+        />
+      </label>
+
+      <label class="flex flex-col gap-2">
+        <span class="text-label-md">{{ 'register.password' | translate }}</span>
+        <input
+          type="password"
+          autocomplete="new-password"
+          class="rounded-md border border-default bg-surface px-4 py-3 text-body-md"
+          [formField]="registerForm.password"
+        />
+        <span class="text-body-sm text-secondary">{{ 'register.passwordHint' | translate }}</span>
+      </label>
+    </form>
+  </div>
+
+  <!-- Le bouton, puis l'information RGPD (une phrase + le lien, sans case à cocher) -->
+  <div class="flex flex-col gap-4">
+    <button
+      type="submit"
+      form="register-form"
+      class="rounded-md bg-accent-action px-4 py-4 text-label-md text-on-accent"
+    >
+      {{ 'register.submit' | translate }}
+    </button>
+    <p class="text-center text-body-sm text-secondary">
+      {{ 'register.privacy' | translate }}
+      <a routerLink="/legal/privacy" class="text-accent-brass-text underline">
+        {{ 'register.privacyLink' | translate }}
+      </a>
+    </p>
+  </div>
+</main>

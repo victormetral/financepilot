@@ -2,5 +2,16 @@
   "app": {
     "name": "FinancePilot",
     "tagline": "Tous vos comptes au même endroit, sans jamais connecter votre banque."
+  },
+  "register": {
+    "title": "Créer un compte",
+    "intro": "Un e-mail et un mot de passe suffisent. Ni nom, ni téléphone.",
+    "notice": "FinancePilot ne vous demandera jamais vos identifiants bancaires.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "passwordHint": "15 caractères minimum.",
+    "submit": "Créer mon compte",
+    "privacy": "Vos données servent seulement à faire fonctionner FinancePilot.",
+    "privacyLink": "Politique de confidentialité"
   }
 }
