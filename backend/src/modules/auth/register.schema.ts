@@ -17,8 +17,12 @@ export const registerSchema = z.strictObject({
   // Format vérifié, puis mis en minuscules : une seule écriture par adresse en base
   email: z.email().max(EMAIL_MAX_LENGTH).toLowerCase(),
 
-  // Gardé tel quel : ni trim, ni règle de composition (ASVS 6.2.5, 6.2.8)
-  password: z.string().min(PASSWORD_MIN_LENGTH).max(PASSWORD_MAX_LENGTH),
+  // Mis en NFC puis compté (NIST 800-63B-4) ; sinon gardé tel quel : ni trim, ni règle de composition (ASVS 6.2.5, 6.2.8)
+  password: z
+    .string()
+    .normalize('NFC')
+    .min(PASSWORD_MIN_LENGTH)
+    .max(PASSWORD_MAX_LENGTH),
 
   // La langue de l'interface au moment de l'inscription (colonne users.language)
   language: z.enum(['fr', 'en']),

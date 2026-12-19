@@ -72,13 +72,29 @@ describe('registerSchema', () => {
     ]);
   });
 
-  // ASVS 6.2.5, 6.2.8 : n'importe quel caractère, gardé exactement tel quel
-  it('keeps the password exactly as received', () => {
+  // ASVS 6.2.5, 6.2.8 : n'importe quel caractère, espaces compris, rien n'est enlevé
+  it('keeps spaces and every character', () => {
     const password = '  Crème brûlée & déjà vu 🔑  ';
 
     const result = registerSchema.parse({ ...validBody, password });
 
     expect(result.password).toBe(password);
+  });
+
+  // NIST 800-63B-4 : un même "é", en 1 ou 2 points de code, donne la même forme, comptée ensuite
+  it('normalizes the password to NFC before counting its length', () => {
+    const composedE = '\u00e9';
+    const decomposedE = 'e\u0301';
+
+    const result = registerSchema.parse({
+      ...validBody,
+      password: decomposedE.repeat(15),
+    });
+
+    expect(result.password).toBe(composedE.repeat(15));
+    expect(
+      errorsFor({ ...validBody, password: decomposedE.repeat(8) }),
+    ).toEqual([{ path: 'password', code: 'too_small' }]);
   });
 
   it('refuses a language the app does not offer', () => {
