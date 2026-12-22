@@ -66,6 +66,9 @@
     "cross-spawn": "7.1.2",
     "@nestjs/cli": {
       "minimatch": "11.0.10"
+    },
+    "prisma": {
+      "mysql2": "3.27.0"
     }
   }
 }
