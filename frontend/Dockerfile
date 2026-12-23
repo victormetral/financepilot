@@ -5,7 +5,7 @@
 # Étape A : installer les dépendances, puis compiler
 FROM node:26.15.0-alpine AS build
 WORKDIR /app
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci
 COPY . .
 RUN npm run build

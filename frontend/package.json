@@ -44,10 +44,10 @@
     "cross-spawn": "7.1.2"
   },
   "allowScripts": {
-    "fsevents@2.3.3": true,
     "@parcel/watcher": false,
     "esbuild": false,
     "lmdb": false,
-    "msgpackr-extract": false
+    "msgpackr-extract": false,
+    "fsevents": true
   }
 }

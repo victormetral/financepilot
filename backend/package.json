@@ -54,10 +54,10 @@
     "vitest": "^5.0.5"
   },
   "allowScripts": {
-    "@prisma/engines@7.10.1": true,
-    "fsevents@2.3.3": true,
-    "prisma@7.10.1": true,
-    "@scarf/scarf": false
+    "@scarf/scarf": false,
+    "@prisma/engines": true,
+    "fsevents": true,
+    "prisma": true
   },
   "overrides": {
     "@prisma/config": {
