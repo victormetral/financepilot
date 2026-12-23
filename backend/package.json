@@ -70,5 +70,6 @@
     "prisma": {
       "mysql2": "3.27.0"
     }
-  }
+  },
+  "packageManager": "npm@11.21.3"
 }
