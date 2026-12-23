@@ -1,7 +1,8 @@
 # ==========================================================
 #  dependabot.yml : mises à jour automatiques des dépendances
-#  Chaque lundi, Dependabot vérifie les paquets npm, les images
-#  Docker et les actions GitHub, puis ouvre des PR vers dev
+#  Le 1er et le 15 du mois, Dependabot vérifie les paquets npm,
+#  les images Docker et les actions GitHub, puis ouvre des PR vers dev
+#  (les correctifs de sécurité, eux, n'attendent pas ce calendrier)
 # ==========================================================
 
 # Version du format de ce fichier (toujours 2)
@@ -14,9 +15,8 @@ updates:
       - "/backend"
       - "/frontend"
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "07:00"
+      interval: "cron"
+      cronjob: "0 7 1,15 * *"
       timezone: "Europe/Paris"
     # Attend 7 jours après la sortie d'une version (protège des paquets piégés)
     cooldown:
@@ -58,12 +58,15 @@ updates:
       - "/backend"
       - "/frontend"
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "07:00"
+      interval: "cron"
+      cronjob: "0 7 1,15 * *"
       timezone: "Europe/Paris"
     cooldown:
       default-days: 7
+    # Node : une version majeure se fait à la main, avec .nvmrc et @types/node
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "build"
       include: "scope"
@@ -72,9 +75,8 @@ updates:
   - package-ecosystem: "docker-compose"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "07:00"
+      interval: "cron"
+      cronjob: "0 7 1,15 * *"
       timezone: "Europe/Paris"
     cooldown:
       default-days: 7
@@ -90,9 +92,8 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "07:00"
+      interval: "cron"
+      cronjob: "0 7 1,15 * *"
       timezone: "Europe/Paris"
     cooldown:
       default-days: 7

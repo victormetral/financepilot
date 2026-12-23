@@ -10,7 +10,7 @@
     "lint": "ng lint"
   },
   "private": true,
-  "packageManager": "npm@11.16.0",
+  "packageManager": "npm@11.21.3",
   "dependencies": {
     "@angular/common": "^22.3.3",
     "@angular/compiler": "^22.3.3",
@@ -44,10 +44,10 @@
     "cross-spawn": "7.1.2"
   },
   "allowScripts": {
-    "fsevents@2.3.3": true,
     "@parcel/watcher": false,
     "esbuild": false,
     "lmdb": false,
-    "msgpackr-extract": false
+    "msgpackr-extract": false,
+    "fsevents": true
   }
 }
