@@ -3,7 +3,7 @@
 # ==========================================================
 
 # Étape A : installer les dépendances, puis compiler
-FROM node:26-alpine AS build
+FROM node:26.15.0-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -12,7 +12,7 @@ RUN npx prisma generate
 RUN npm run build
 
 # Étape B : une image neuve, avec seulement ce qui sert à lancer l'API
-FROM node:26-alpine
+FROM node:26.15.0-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 
