@@ -1,0 +1,29 @@
+# ==========================================================
+#  docker-compose.test.yml : la base des tests (ADR-017)
+#  Une base PostgreSQL à part, en mémoire, pour les tests qui touchent une base
+# ==========================================================
+
+# Un projet Docker à part : la base de dev n'est jamais arrêtée ni touchée
+name: financepilot-test
+
+services:
+  # Base de données des tests
+  db-test:
+    image: postgres:18-alpine
+    container_name: financepilot_postgres_test
+    # Identifiants de test en clair : base jetable, vide, joignable seulement depuis cette machine (ADR-017)
+    environment:
+      POSTGRES_USER: financepilot_test
+      POSTGRES_PASSWORD: test_password
+      POSTGRES_DB: financepilot_test
+    # Choix pro : 127.0.0.1 → joignable seulement depuis cette machine ; 5434, à côté de la base de dev (5433)
+    ports:
+      - "127.0.0.1:5434:5432"
+    # Données en mémoire : effacées à chaque arrêt du conteneur
+    tmpfs:
+      - /var/lib/postgresql
+    # docker compose up --wait attend que la base réponde vraiment
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U financepilot_test -d financepilot_test"]
+      interval: 2s
+      retries: 15

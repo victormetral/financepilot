@@ -29,24 +29,6 @@ jobs:
       run:
         working-directory: backend
 
-    # Une base PostgreSQL jetable pour les tests de bout en bout
-    services:
-      postgres:
-        image: postgres:18-alpine
-        env:
-          POSTGRES_USER: financepilot
-          POSTGRES_PASSWORD: ci_password
-          POSTGRES_DB: financepilot
-        ports:
-          - 5433:5432
-        options: >-
-          --health-cmd "pg_isready -U financepilot"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    env:
-      DATABASE_URL: postgresql://financepilot:ci_password@localhost:5433/financepilot
-
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,6 +44,8 @@ jobs:
       - run: npx prisma generate
       - run: npm run lint
       - run: npm test
+      # La base des tests de bout en bout : le même fichier que sur le Mac (ADR-017)
+      - run: docker compose -f ../docker-compose.test.yml up -d --wait
       - run: npm run test:e2e
       - run: npm run build
 
